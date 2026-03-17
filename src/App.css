@@ -1,0 +1,203 @@
+/* ============================================================
+   App.css — Global Styles, CSS Variables, Dark/Light Mode
+   ============================================================ */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ── CSS Variables (Light Theme) ── */
+:root {
+  --bg-primary:    #f8f5f0;
+  --bg-secondary:  #eee9e1;
+  --bg-card:       #ffffff;
+  --text-primary:  #0f0e0c;
+  --text-secondary:#4a4540;
+  --text-muted:    #8a8480;
+  --accent:        #e8500a;
+  --accent-light:  #fde8dc;
+  --accent-dark:   #c44008;
+  --border:        #ddd7ce;
+  --shadow:        0 4px 24px rgba(0,0,0,0.07);
+  --shadow-lg:     0 16px 48px rgba(0,0,0,0.12);
+  --radius:        12px;
+  --radius-lg:     20px;
+  --font-display:  'Syne', sans-serif;
+  --font-body:     'DM Sans', sans-serif;
+  --nav-height:    72px;
+}
+
+/* ── Dark Theme ── */
+[data-theme="dark"] {
+  --bg-primary:    #0d0c0a;
+  --bg-secondary:  #161410;
+  --bg-card:       #1e1b16;
+  --text-primary:  #f0ece4;
+  --text-secondary:#b0a898;
+  --text-muted:    #6a6460;
+  --accent:        #ff6b2b;
+  --accent-light:  #2a1a10;
+  --accent-dark:   #ff8c5a;
+  --border:        #2a2620;
+  --shadow:        0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg:     0 16px 48px rgba(0,0,0,0.5);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ── Layout Utilities ── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+/* ── Section Heading ── */
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.section-divider {
+  width: 48px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-bottom: 3rem;
+}
+
+/* ── Card Base ── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Tag / Badge ── */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: var(--accent-light);
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.6rem;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* ── Scroll-reveal animations ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Stagger children ── */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0.05s }
+.stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.1s  }
+.stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.15s }
+.stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.2s  }
+.stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.25s }
+.stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.3s  }
+.stagger.visible > *:nth-child(7) { opacity:1; transform:none; transition-delay:0.35s }
+.stagger.visible > *:nth-child(8) { opacity:1; transform:none; transition-delay:0.4s  }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Media Queries ── */
+@media (max-width: 768px) {
+  .section { padding: 72px 0; }
+  .container { padding: 0 1.25rem; }
+}

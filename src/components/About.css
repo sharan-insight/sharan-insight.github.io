@@ -1,0 +1,107 @@
+/* components/About.css */
+
+.about__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about__bio {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.about__facts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.about__facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.about__facts a {
+  color: var(--accent);
+  transition: opacity 0.2s;
+}
+.about__facts a:hover { opacity: 0.75; }
+
+.about__fact-icon {
+  font-size: 1rem;
+  width: 24px;
+  text-align: center;
+}
+
+/* Avatar / placeholder */
+.about__avatar-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.about__avatar-img {
+  width: 100%;
+  max-width: 360px;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--border);
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+
+.about__avatar-placeholder {
+  width: 320px;
+  height: 320px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent-light) 0%, var(--bg-secondary) 100%);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about__initials {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+/* Floating badge */
+.about__badge {
+  position: absolute;
+  bottom: -12px;
+  right: 24px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  padding: 0.5rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .about__avatar-wrap { order: -1; }
+  .about__avatar-placeholder { width: 200px; height: 200px; }
+  .about__initials { font-size: 3.5rem; }
+}
